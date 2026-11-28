@@ -154,30 +154,44 @@
 <a class="btn btn--ghost" href="/pay?s=express" data-goal="pay_hero">Консультация — от 1 000 ₽</a>
 </div>
 <details id="assistant" style="margin:16px 0;scroll-margin-top:96px">
-<summary class="btn btn--ghost" style="cursor:pointer;width:fit-content">Спросить помощника бесплатно</summary>
+<summary class="btn btn--ghost" style="cursor:pointer;width:fit-content">Задать общий вопрос бесплатно</summary>
 <div style="margin-top:12px;padding:16px;border:1px solid #cbbd9e;border-radius:12px;line-height:1.55;background:#fffaf1;color:#252525">
 <p>Помощник бесплатно отвечает на общие вопросы. Личные консультации Александра Лебедева — только платные. Устная консультация — от 1 000 ₽. За встречу до 15 минут можно обсудить до трёх вопросов по одной теме. Правовой разбор — от 5 000 ₽, претензия — от 2 000 ₽, иск — от 5 000 ₽. Точную стоимость юрист согласует с вами до начала работы.</p>
+<form id="lx-help-search" action="https://lk.alebedev.pro/cabinet/assistant/" method="get"><label for="lx-help-input"><strong>Ваш общий вопрос</strong></label><textarea id="lx-help-input" rows="3" maxlength="1000" aria-describedby="lx-help-privacy" style="display:block;box-sizing:border-box;width:100%;padding:10px;margin:6px 0;border:1px solid #998b72;border-radius:6px;background:white;color:#252525;font:inherit" placeholder="Например, как подготовиться к встрече с юристом?" required></textarea><p id="lx-help-privacy" style="font-size:14px">Текст вопроса обрабатывает Яндекс. Пишите без имён, номеров дел и других личных данных.</p><button type="submit" class="btn btn--ghost">Спросить бесплатно</button><p id="lx-help-answer" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></form>
 <details><summary style="cursor:pointer;padding:6px 0">Что подготовить к консультации?</summary><p>Запишите события по датам и сформулируйте, что хотите выяснить. Для беседы подготовьте относящиеся к вопросу договоры, письма и ответы. Если назначено заседание или вам дали срок для ответа, скажите об этом юристу сразу.</p></details>
-<details><summary style="cursor:pointer;padding:6px 0">Как записаться к юристу?</summary><p>Нажмите «Записаться на платную консультацию», выберите удобный способ связи и кратко опишите задачу. Время и формат консультации вы согласуете с Александром лично.</p></details>
+<details><summary style="cursor:pointer;padding:6px 0">Как записаться к юристу?</summary><p>Нажмите «Получить платную помощь юриста», выберите удобный способ связи и кратко опишите задачу. Время и формат консультации вы согласуете с Александром лично.</p></details>
 <details><summary style="cursor:pointer;padding:6px 0">Где посмотреть стоимость?</summary><p>Форматы работы и цены указаны в разделе <a href="/prices">«Стоимость услуг»</a>. Если нужно изучить документы, объём работы и цену Александр согласует с вами до начала.</p></details>
-<p><a id="assistant-free-question" href="https://lk.alebedev.pro/cabinet/assistant/" hidden>Задать свой общий вопрос</a></p>
-<a href="/contacts#request">Записаться на платную консультацию</a>
+<p><a href="/faq">Вопросы и ответы</a></p>
+<p><a id="assistant-free-question" href="https://lk.alebedev.pro/cabinet/assistant/">Открыть форму отдельно</a></p>
+<a href="/contacts#request">Получить платную помощь юриста</a>
 </div>
 </details>
 <script>
 (function () {
   var panel = document.getElementById('assistant');
-  var link = document.getElementById('assistant-free-question');
-  function openFromLink() { if (location.hash === '#assistant') panel.open = true; }
-  async function checkForm() {
-    if (!panel.open) return;
-    panel.removeEventListener('toggle', checkForm);
+  var form = document.getElementById('lx-help-search');
+  var field = document.getElementById('lx-help-input');
+  var output = document.getElementById('lx-help-answer');
+  var button = form.querySelector('button');
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (button.disabled) return;
+    var question = field.value.trim();
+    if (!question) { output.textContent = 'Введите вопрос.'; field.focus(); return; }
+    button.disabled = true;
+    output.textContent = 'Помощник готовит ответ…';
+    var cancel = new AbortController();
+    var timer = setTimeout(function () { cancel.abort(); }, 42000);
     try {
-      var response = await fetch('https://lk.alebedev.pro/cabinet/api/?r=assistant/status', {credentials:'omit',referrerPolicy:'no-referrer'});
-      if (response.ok && (await response.json()).ready === true) link.hidden = false;
-    } catch (_) { /* The three questions remain available offline. */ }
-  }
-  panel.addEventListener('toggle', checkForm);
+      var reply = await fetch('https://lk.alebedev.pro/cabinet/api/?r=assistant/ask', {method:'POST', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', signal:cancel.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:question})});
+      var data = await reply.json();
+      if (reply.status === 429) { output.textContent = 'Сейчас много вопросов. Попробуйте позже.'; }
+      else if (reply.ok && typeof data.answer === 'string' && data.answer.trim()) { output.textContent = data.answer; }
+      else { throw new Error('unavailable'); }
+    } catch (_) { output.textContent = 'Не удалось связаться с помощником. Попробуйте позже. Ниже доступны готовые ответы и запись к юристу.'; }
+    finally { clearTimeout(timer); button.disabled = false; }
+  });
+  function openFromLink() { if (location.hash === '#assistant') panel.open = true; }
   window.addEventListener('hashchange', openFromLink);
   openFromLink();
 })();
