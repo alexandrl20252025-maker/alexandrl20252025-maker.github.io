@@ -150,9 +150,38 @@
 <p class="hero-slogan"><span>«Всё законно»?</span> Проверим.</p>
 <p class="lead">Разберу документы, объясню риски и подготовлю позицию, с которой можно действовать. Онлайн по России и миру, очно — Москва и запад Подмосковья.</p>
 <div class="btns">
-<a class="btn btn--acc" href="/contacts#request" data-goal="cta_hero">Задать вопрос <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="btn btn--ghost" href="/pay?s=express" data-goal="pay_hero">Консультация — 1 000 ₽</a>
+<a class="btn btn--acc" href="/contacts#request" data-goal="cta_hero">Записаться на платную консультацию <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn--ghost" href="/pay?s=express" data-goal="pay_hero">Консультация — от 1 000 ₽</a>
 </div>
+<details id="assistant" style="margin:16px 0;scroll-margin-top:96px">
+<summary class="btn btn--ghost" style="cursor:pointer;width:fit-content">Спросить помощника бесплатно</summary>
+<div style="margin-top:12px;padding:16px;border:1px solid #cbbd9e;border-radius:12px;line-height:1.55;background:#fffaf1;color:#252525">
+<p>Помощник бесплатно отвечает на общие вопросы. Личные консультации Александра Лебедева — только платные. Устная консультация — от 1 000 ₽. За встречу до 15 минут можно обсудить до трёх вопросов по одной теме. Правовой разбор — от 5 000 ₽, претензия — от 2 000 ₽, иск — от 5 000 ₽. Точную стоимость юрист согласует с вами до начала работы.</p>
+<details><summary style="cursor:pointer;padding:6px 0">Что подготовить к консультации?</summary><p>Запишите события по датам и сформулируйте, что хотите выяснить. Для беседы подготовьте относящиеся к вопросу договоры, письма и ответы. Если назначено заседание или вам дали срок для ответа, скажите об этом юристу сразу.</p></details>
+<details><summary style="cursor:pointer;padding:6px 0">Как записаться к юристу?</summary><p>Нажмите «Записаться на платную консультацию», выберите удобный способ связи и кратко опишите задачу. Время и формат консультации вы согласуете с Александром лично.</p></details>
+<details><summary style="cursor:pointer;padding:6px 0">Где посмотреть стоимость?</summary><p>Форматы работы и цены указаны в разделе <a href="/prices">«Стоимость услуг»</a>. Если нужно изучить документы, объём работы и цену Александр согласует с вами до начала.</p></details>
+<p><a id="assistant-free-question" href="https://lk.alebedev.pro/cabinet/assistant/" hidden>Задать свой общий вопрос</a></p>
+<a href="/contacts#request">Записаться на платную консультацию</a>
+</div>
+</details>
+<script>
+(function () {
+  var panel = document.getElementById('assistant');
+  var link = document.getElementById('assistant-free-question');
+  function openFromLink() { if (location.hash === '#assistant') panel.open = true; }
+  async function checkForm() {
+    if (!panel.open) return;
+    panel.removeEventListener('toggle', checkForm);
+    try {
+      var response = await fetch('https://lk.alebedev.pro/cabinet/api/?r=assistant/status', {credentials:'omit',referrerPolicy:'no-referrer'});
+      if (response.ok && (await response.json()).ready === true) link.hidden = false;
+    } catch (_) { /* The three questions remain available offline. */ }
+  }
+  panel.addEventListener('toggle', checkForm);
+  window.addEventListener('hashchange', openFromLink);
+  openFromLink();
+})();
+</script>
 <div class="hero-stats">
 <div class="stat"><b>19</b><span>лет практики</span></div>
 <div class="stat"><b>5 000+</b><span>консультаций на площадках</span></div>
@@ -185,9 +214,9 @@
 </a>
 <a class="card reveal" href="/pay?s=express" data-goal="start_express">
 <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-<span class="tag">1 000 ₽</span>
+<span class="tag">от 1 000 ₽</span>
 <b>Экспресс-консультация</b>
-<p>Один вопрос, ответ до 15 минут</p>
+<p>До трёх вопросов по одной теме, до 15 минут</p>
 </a>
 <a class="card reveal" href="#prices" data-goal="start_docs">
 <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -314,8 +343,8 @@
 </div>
 <div class="prices" id="offers" data-cut>
 <a class="price price--hit reveal" href="/pay?s=express" data-goal="pay_express">
-<div><h3>Экспресс-консультация</h3><p>Устный ответ на один вопрос. До 15 минут, без большого пакета документов.</p></div>
-<div class="price-side"><span class="sum">1 000 ₽</span><span class="go">Оплатить <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+<div><h3>Экспресс-консультация</h3><p>Устно разберём до трёх вопросов по одной теме. До 15 минут, без большого пакета документов.</p></div>
+<div class="price-side"><span class="sum">от 1 000 ₽</span><span class="go">Оплатить <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
 </a>
 <a class="price reveal" href="/pay?s=consult" data-goal="pay_consult">
 <div><h3>Консультация</h3><p>Разбор ситуации, вариантов действий и рисков. До 60 минут.</p></div>
@@ -323,7 +352,7 @@
 </a>
 <a class="price reveal" href="/pay?s=docs" data-goal="pay_docs">
 <div><h3>Разбор документов и правовая позиция</h3><p>Выводы по документам и позиция. Одновременно до 10 документов и 100 страниц.</p></div>
-<div class="price-side"><span class="sum">5 000 ₽</span><span class="go">Оплатить <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+<div class="price-side"><span class="sum">от 5 000 ₽</span><span class="go">Оплатить <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
 </a>
 <a class="price reveal" href="/contacts?topic=%D0%94%D0%BE%D1%81%D1%83%D0%B4%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F+%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F#request">
 <div><h3>Досудебная претензия</h3><p>Одна претензия в согласованном объёме. Подача и контроль получения — отдельно.</p></div>
@@ -620,7 +649,7 @@
 </details>
 <details class="ac reveal">
 <summary><span class="n">04</span><span>Сначала 1–5 тысяч на ясность. Потом решение о большом споре.</span></summary>
-<div class="ac-body"><p>Экспресс-консультация до 15 минут — 1 000 ₽. Консультация до часа — 3 000 ₽. Разбор согласованного пакета документов и рисков — 5 000 ₽. Это разные форматы; подходящий выбираем по задаче.</p><p>Неприятную правду лучше узнать на старте, чем после года спора и 200 000 ₽ расходов. Это пример риска, а не обещание сэкономить именно такую сумму. Если материалов достаточно и позволяет загрузка, первичный разбор возможен за рабочий день. Конкретный срок согласуем до оплаты.</p></div>
+<div class="ac-body"><p>Экспресс-консультация до 15 минут — от 1 000 ₽. Консультация до часа — 3 000 ₽. Разбор согласованного пакета документов и рисков — 5 000 ₽. Это разные форматы; подходящий выбираем по задаче.</p><p>Неприятную правду лучше узнать на старте, чем после года спора и 200 000 ₽ расходов. Это пример риска, а не обещание сэкономить именно такую сумму. Если материалов достаточно и позволяет загрузка, первичный разбор возможен за рабочий день. Конкретный срок согласуем до оплаты.</p></div>
 </details>
 <details class="ac reveal">
 <summary><span class="n">05</span><span>Всё под ключ — только если вам это нужно.</span></summary>
@@ -701,7 +730,7 @@
 </details>
 <details class="ac reveal">
 <summary><span>Сколько стоит консультация?</span></summary>
-<div class="ac-body"><p>Экспресс-консультация до 15 минут стоит 1 000 ₽, консультация до 60 минут — 3 000 ₽. Это фиксированные цены согласованного формата. Подготовка отдельного письменного документа согласуется дополнительно. До оплаты фиксируются вопрос, объем работы и время консультации.</p></div>
+<div class="ac-body"><p>Экспресс-консультация до 15 минут стоит от 1 000 ₽, консультация до 60 минут — 3 000 ₽. Это фиксированные цены согласованного формата. Подготовка отдельного письменного документа согласуется дополнительно. До оплаты фиксируются вопрос, объем работы и время консультации.</p></div>
 </details>
 <details class="ac reveal">
 <summary><span>Как можно оплатить услугу и выдаётся ли чек?</span></summary>
@@ -730,7 +759,7 @@
 </section>
 </main></div>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","@id":"https://www.alebedev.pro/#legalservice","name":"Юрист Александр Лебедев","url":"https://www.alebedev.pro/","image":"https://static.tildacdn.one/tild6230-3935-4364-b131-316336323662/__.jpg","description":"Консультации, документы и суды: защита прав потребителей, автомобильные и страховые споры, налоги, недвижимость, семья, бизнес. Онлайн по России и миру.","telephone":"+79951053431","email":"a@urist0007.ru","priceRange":"от 1 000 ₽","address":{"@type":"PostalAddress","addressLocality":"Москва","addressCountry":"RU"},"areaServed":["Россия","Казахстан","Беларусь","Армения","Грузия","Кыргызстан"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"23:00"},"founder":{"@type":"Person","name":"Александр Васильевич Лебедев","jobTitle":"Юрист","url":"https://www.alebedev.pro/about"},"sameAs":["https://t.me/urist00007","https://vk.com/urist_00007","https://ok.ru/group/70000052902553","https://dzen.ru/urist0007","https://rutube.ru/channel/80603220/","https://www.youtube.com/@urist0007","https://9111.ru/id-alebedev/","https://pravoved.ru/lawyer/4457597/","https://youdo.com/u14094203"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что можно сообщить в первом сообщении бесплатно?","acceptedAnswer":{"@type":"Answer","text":"Кратко опишите, что произошло, укажите регион, ближайший срок, желаемый результат и перечислите имеющиеся документы. Это помогает понять тему и предложить формат работы. Анализ документов, оценка перспектив и правовая стратегия относятся к платной консультации."}},{"@type":"Question","name":"Как выбрать формат: консультация, разбор, документ или сопровождение?","acceptedAnswer":{"@type":"Answer","text":"После краткого описания ситуации определяется, что даст полезный результат: короткая консультация, консультация до 60 минут, разбор материалов, письменная позиция, отдельный документ или сопровождение. До оплаты согласуются вопрос, объём работы и то, что именно будет передано клиенту."}},{"@type":"Question","name":"Как проходит работа: онлайн, очно и со срочными задачами?","acceptedAnswer":{"@type":"Answer","text":"Основной формат — дистанционная работа по России; очная встреча возможна по предварительной записи. Срочная задача принимается только после проверки ближайшего срока, объёма материалов и текущей загрузки. В первом сообщении лучше сразу назвать точную дату и время, после которых защита права может быть затруднена."}},{"@type":"Question","name":"Сколько стоит консультация?","acceptedAnswer":{"@type":"Answer","text":"Экспресс-консультация до 15 минут стоит 1 000 ₽, консультация до 60 минут — 3 000 ₽. Это фиксированные цены согласованного формата. Подготовка отдельного письменного документа согласуется дополнительно. До оплаты фиксируются вопрос, объем работы и время консультации."}},{"@type":"Question","name":"Как можно оплатить услугу и выдаётся ли чек?","acceptedAnswer":{"@type":"Answer","text":"Оплата производится по согласованным реквизитам законным безналичным способом. Исполнитель применяет налог на профессиональный доход и формирует чек НПД после получения оплаты."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что можно сообщить в первом сообщении бесплатно?","acceptedAnswer":{"@type":"Answer","text":"Кратко опишите, что произошло, укажите регион, ближайший срок, желаемый результат и перечислите имеющиеся документы. Это помогает понять тему и предложить формат работы. Анализ документов, оценка перспектив и правовая стратегия относятся к платной консультации."}},{"@type":"Question","name":"Как выбрать формат: консультация, разбор, документ или сопровождение?","acceptedAnswer":{"@type":"Answer","text":"После краткого описания ситуации определяется, что даст полезный результат: короткая консультация, консультация до 60 минут, разбор материалов, письменная позиция, отдельный документ или сопровождение. До оплаты согласуются вопрос, объём работы и то, что именно будет передано клиенту."}},{"@type":"Question","name":"Как проходит работа: онлайн, очно и со срочными задачами?","acceptedAnswer":{"@type":"Answer","text":"Основной формат — дистанционная работа по России; очная встреча возможна по предварительной записи. Срочная задача принимается только после проверки ближайшего срока, объёма материалов и текущей загрузки. В первом сообщении лучше сразу назвать точную дату и время, после которых защита права может быть затруднена."}},{"@type":"Question","name":"Сколько стоит консультация?","acceptedAnswer":{"@type":"Answer","text":"Экспресс-консультация до 15 минут стоит от 1 000 ₽, консультация до 60 минут — 3 000 ₽. Это фиксированные цены согласованного формата. Подготовка отдельного письменного документа согласуется дополнительно. До оплаты фиксируются вопрос, объем работы и время консультации."}},{"@type":"Question","name":"Как можно оплатить услугу и выдаётся ли чек?","acceptedAnswer":{"@type":"Answer","text":"Оплата производится по согласованным реквизитам законным безналичным способом. Исполнитель применяет налог на профессиональный доход и формирует чек НПД после получения оплаты."}}]}</script>
 
 <footer id="t-footer"><div class="lx lx-ftr" id="lx-ftr">
 <div class="wrap">
