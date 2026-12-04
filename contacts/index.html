@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Юрист: контакты и запись на консультацию — Александр Лебедев</title>
-<meta name="description" content="">
+<meta name="description" content="Как обратиться к юристу Александру Лебедеву через Telegram, MAX или электронную почту. Для записи укажите суть вопроса, регион и ближайший срок.">
+<meta property="og:description" content="Как обратиться к юристу Александру Лебедеву через Telegram, MAX или электронную почту. Для записи укажите суть вопроса, регион и ближайший срок.">
 <link rel="canonical" href="https://www.alebedev.pro/contacts">
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="Юрист: контакты и запись на консультацию — Александр Лебедев"><meta property="og:type" content="website"><meta property="og:image" content="https://alexandrl20252025-maker.github.io/img/og-card.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -166,31 +167,30 @@
 <a class="box box--link" href="/pay"><h3>Оплата после согласования</h3><p class="small muted">Сначала фиксируем формат, объём, стоимость и срок. После оплаты формируется чек НПД.</p></a>
 <a class="box box--link" href="/rules"><h3>Правила работы</h3><p class="small muted">Оплата, сроки, результат, отмена и возврат — коротко и по пунктам.</p></a>
 </div>
-<span id="request"></span>
+
 </div>
 </section>
 </main></div>
+
+<div class="lx"><section class="sec" style="padding-top:8px"><div class="wrap">
+<div class="cta" id="request" style="scroll-margin-top:96px"><h2 class="h2">Опишите ситуацию — отвечу лично</h2>
+<p id="request-topic" hidden></p>
+<p>Коротко: что произошло, регион, сроки и какие документы уже есть. Формат, стоимость и срок согласуем до начала работы.</p>
+<div class="btns"><a class="btn btn--dark" data-goal="tg_contacts" href="https://t.me/urist00007" target="_blank" rel="noopener">Написать в Telegram</a>
+<a class="btn btn--ghost" data-goal="max_contacts" href="https://max.ru/id743901580244_bot" target="_blank" rel="noopener">Написать в MAX</a>
+<a class="btn btn--ghost" id="request-email" data-goal="mail_contacts" href="mailto:a@urist0007.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%8E%D1%80%D0%B8%D1%81%D1%82%D1%83">Написать на почту</a></div></div>
+</div></section></div>
 <script>
-/* тема обращения из ссылки вида /contacts?topic=...: подставляем в поле «Кратко о ситуации» */
-(function(){
-function run(){
-var t='';try{t=new URLSearchParams(location.search).get('topic')||'';}catch(e){}
-if(!t)return;
-var n=0,iv=setInterval(function(){
-n++;var f=document.querySelector('.t678 textarea[name="situation"], .t678 textarea');
-if(f){clearInterval(iv);if(!f.value)f.value='Тема: '+t+'\n';}
-else if(n>40)clearInterval(iv);
-},200);
-}
-if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+(function () {
+  const raw = new URLSearchParams(location.search).get('topic') || '';
+  const topic = raw.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120);
+  if (!topic) return;
+  const label = document.getElementById('request-topic');
+  label.textContent = 'Тема обращения: ' + topic;
+  label.hidden = false;
+  document.getElementById('request-email').href = 'mailto:a@urist0007.ru?subject=' + encodeURIComponent(topic);
 })();
 </script>
-<div class="lx"><section class="sec" style="padding-top:8px"><div class="wrap">
-<div class="cta"><h2 class="h2">Опишите ситуацию — отвечу лично</h2>
-<p>Коротко: что произошло, регион, сроки и какие документы уже есть. Формат, стоимость и срок согласуем до начала работы.</p>
-<div class="btns"><a class="btn btn--dark" href="https://t.me/urist00007" target="_blank" rel="noopener">Написать в Telegram</a>
-<a class="btn btn--ghost" href="mailto:a@urist0007.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%8E%D1%80%D0%B8%D1%81%D1%82%D1%83">Написать на почту</a></div></div>
-</div></section></div>
 <footer id="t-footer"><div class="lx lx-ftr" id="lx-ftr">
 <div class="wrap">
 <div class="ftr-top">
